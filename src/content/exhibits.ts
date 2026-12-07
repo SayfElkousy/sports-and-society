@@ -107,7 +107,7 @@ export const EXHIBITS: Exhibit[] = [
         id: 'accountability',
         heading: 'Accountability',
         text: `Accountability has been an issue throughout the entire process. During the period of investigation, Manchester City’s valuation has grown from $2.1 billion in 2017 to $5.5 billion in 2026 with their revenue increasing from $583 million to $900 million. Part of the reason for the Premier League’s gradual review process of Manchester City has been the fact that the club has generated so much revenue for the league, a valuable component that would be lost if found guilty of their charges and relegated to the lower league.`,
-        cites: [1, 3],
+        cites: [1, 3, 4],
       },
       {
         id: 'power',
@@ -125,6 +125,7 @@ export const EXHIBITS: Exhibit[] = [
       { title: 'Man City Charges: The Premier League’s Multi-Year Investigation Explained', author: 'Gott, Tom', publisher: 'Sports Illustrated', date: '25 Sept. 2026', accessed: '', url: 'https://www.si.com/soccer/man-city-charges-premier-league-multi-year-investigation-explained', userNote: '' },
       { title: 'Premier League Statement: Manchester City FC', author: '', publisher: 'Premier League', date: '', accessed: '6 Dec. 2026', url: 'https://www.premierleague.com/en/news/4727779/premier-league-statement-manchester-city-fc', userNote: '' },
       { title: 'Why Man City’s Big Spending Is Paying off - and Tottenham’s Isn’t', author: '', publisher: 'Yahoo! Sports', date: '', accessed: '6 Dec. 2026', url: 'https://sports.yahoo.com/articles/why-man-city-big-spending-144509011.html', userNote: '' },
+      { title: 'Manchester City', author: '', publisher: 'Forbes', date: '', accessed: '7 Dec. 2026', url: 'https://www.forbes.com/teams/manchester-city/', userNote: '' },
     ],
   },
 

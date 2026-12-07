@@ -102,6 +102,7 @@ describe('sources: exactly the nine supplied, where they belong', () => {
       'https://www.si.com/soccer/man-city-charges-premier-league-multi-year-investigation-explained',
       'https://www.premierleague.com/en/news/4727779/premier-league-statement-manchester-city-fc',
       'https://sports.yahoo.com/articles/why-man-city-big-spending-144509011.html',
+      'https://www.forbes.com/teams/manchester-city/',
     ]);
     expect(urls('ufc')).toEqual([
       'https://www.pacermonitor.com/public/case/58205970/Cirkunovs_v_Zuffa_LLC_et_al',
