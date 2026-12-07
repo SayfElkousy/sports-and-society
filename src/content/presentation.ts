@@ -61,6 +61,8 @@ export const DESIGN: Partial<Record<PlaceId, { title: Shot; sources: Shot; steps
       accountability: { shot: twShot(false), panel: 'right' },
       // the back of the stadium: the owners' entrance and the mural of where the money comes from
       power: { shot: { p: [79, 4.6, 100], t: [79, 7.4, 87.2], fov: 68 }, panel: 'left', pins: [{ label: 'Owners’ entrance', at: [79.6, 4.4, 87.4] }] },
+      // the front of the stadium: the sponsor's name on the image the world sees
+      sportswashing: { shot: { p: [46, 9, 30], t: [70, 9, 58], fov: 54 }, panel: 'right' },
     },
   },
   /* ---------------- 02 Kroc Gym ---------------- */
@@ -79,6 +81,10 @@ export const DESIGN: Partial<Record<PlaceId, { title: Shot; sources: Shot; steps
       market: { shot: { p: [49.4, 9.4, -42.6], t: [62, 1.6, -54], fov: 60, inGym: true }, panel: 'right', action: 'cage-system' },
       // the contract behind every card
       contracts: { shot: { p: [72.4, 2.2, -52.2], t: [77.4, 2.1, -52.2], fov: 50, inGym: true }, panel: 'left', action: 'cards-shown' },
+      // the worn training gear: what a career costs before it pays
+      debt: { shot: { p: [72.6, 2.4, -49.5], t: [72.6, 1.9, -55.1], fov: 54, inGym: true }, panel: 'right' },
+      // the fight posters: only the stars get the limelight
+      image: { shot: { p: [55, 3.0, -48], t: [46.6, 4.8, -54], fov: 54, inGym: true }, panel: 'right' },
       // labour below, control above
       oligarchy: { shot: { p: [55.4, 1.8, -47.2], t: [61, 6.4, -62.6], fov: 60, inGym: true }, panel: 'right', action: 'office', pins: [{ label: 'Executive office', at: [62, 9.0, -62.8] }] },
     },

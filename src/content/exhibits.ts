@@ -112,8 +112,13 @@ export const EXHIBITS: Exhibit[] = [
       {
         id: 'power',
         heading: 'Power beyond football',
-        text: `Manchester City is owned by the Abu Dhabi United Group, an investment group headed by the Emirati royal Sheikh Mansour. Mansour, the current vice president and deputy prime minister of the United Arab Emirates, has invested over $1.3 billion into transfer spending for the club. However, fans and the league have neglected how and where the billionaire’s wealth has come from. One of his revenue streams is the UAE’s support of the RSF forces in the Sudan War, providing the Rapid Support Forces with weapons in exchange for access to the gold mines in the country.`,
+        text: `Manchester City is owned by the Abu Dhabi United Group, an investment group headed by the Emirati royal Sheikh Mansour. Mansour, the current vice president and deputy prime minister of the United Arab Emirates, has invested over $1.3 billion into transfer spending for the club. However, fans and the league have focused more on the fair play violations made by Manchester City and paid no attention to any violations relating to how the funds are being raised. One of Sheikh Mansour’s major revenue streams is the UAE’s support of the RSF forces in the Sudan War, providing the Rapid Support Forces with weapons in exchange for access to the gold mines in the country.`,
         cites: [3],
+      },
+      {
+        id: 'sportswashing',
+        heading: 'Sportswashing',
+        text: `The United Arab Emirates has used investments such as in Manchester City and Formula 1 Racing to distract fans from their involvement in conflicts such as Sudan. This form of sportswashing allows the country to control its public image internationally, even when news such as Manchester City’s violation of financial fair play becomes the top story relating to the country’s prime minister.`,
       },
     ],
     sources: [
@@ -133,7 +138,7 @@ export const EXHIBITS: Exhibit[] = [
     venue: 'Kroc Gym',
     shortLabel: 'The UFC Monopoly',
     centralQuestion: 'What happens when one organization controls the platform?',
-    // your "UFC Pay" section, split sentence by sentence into these sections (no words changed)
+    // your "UFC Pay" section, split into these sections
     steps: [
       {
         id: 'fight',
@@ -169,6 +174,16 @@ export const EXHIBITS: Exhibit[] = [
         heading: 'Contracts and promotional control',
         text: `And by acquiring competitors such as the World Fighting Alliance, Pride Fighting Championships, and Strikeforce, the UFC has left fighters with no choice but to sign its restrictive contracts.`,
         cites: [5],
+      },
+      {
+        id: 'debt',
+        heading: 'Fighter debt',
+        text: `Because of the insufficient financial support for fighters, many grapple with large amounts of debt in attempting to kickstart their careers. Expenses such as housing, nutrition, training, travel, equipment, and medical bills all mount on the already stressful lives of people in the profession.`,
+      },
+      {
+        id: 'image',
+        heading: 'Selling the image',
+        text: `Instead of seeing this side of the fighting industry, the UFC’s control over the media allows them to push only their wealthy stars into the limelight to convince fans that the life of a UFC fighter is glamorous. Prior to fights, UFC CEO Dana White often announces that thousands of dollars will be added to the prize for winners which further contributes to the narrative, but fans fail to understand that even a thousand dollar bonus can’t make up for the months of training expenses.`,
       },
       {
         id: 'oligarchy',
@@ -245,7 +260,7 @@ export const EXHIBITS: Exhibit[] = [
       {
         id: 'elite',
         heading: 'Elite networks',
-        text: `Sports continue to take advantage of a relationship with politics, allowing politicians like Donald Trump to influence golf fans’ political image of the president while legitimizing leagues such as the PGA during lucrative deals.`,
+        text: `Sports continue to take advantage of a relationship with politics, allowing politicians like Donald Trump to influence golf fans’ political image of the president while legitimizing leagues such as the PGA during lucrative deals. When golf fans step onto the Doral golf course, their perception of the sport will become conflated with the elements of the golf course that the president can manipulate for his personal agenda.`,
       },
     ],
     sources: [

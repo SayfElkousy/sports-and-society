@@ -58,7 +58,10 @@ describe('nothing unfinished is public', () => {
 describe('the author’s writing', () => {
   it('is kept word for word', () => {
     expect(text('soccer').startsWith('In September 2026, Manchester City was found guilty of 115 charges')).toBe(true);
-    expect(text('golf').endsWith('while legitimizing leagues such as the PGA during lucrative deals.')).toBe(true);
+    expect(text('golf').endsWith('When golf fans step onto the Doral golf course, their perception of the sport will become conflated with the elements of the golf course that the president can manipulate for his personal agenda.')).toBe(true);
+    expect(text('soccer')).toContain('paid no attention to any violations relating to how the funds are being raised.');
+    expect(text('soccer').endsWith('becomes the top story relating to the country’s prime minister.')).toBe(true);
+    expect(ex('soccer').steps.map((s) => s.heading)).toEqual(['The money', 'Accountability', 'Power beyond football', 'Sportswashing']);
     expect(text('football')).toContain('So what’s stopping the NFL stadiums from making the transition?');
     // the one punctuation fix: an incomplete sentence ("But when a poll ... shows that") completed by removing "when"
     expect(text('football')).toContain('But a poll released by the NFL Players Association shows that “92% of roughly 1,700 polled players say they want grass over turf.”');
@@ -70,10 +73,13 @@ describe('the author’s writing', () => {
         'And those findings don’t even factor in that fighters see roughly half of their paychecks go to expenses like taxes, managers, and training camps.',
         'The reason the UFC can get away with this is its dominance of mixed martial arts. A 2025 lawsuit alleged that the UFC controlled approximately 90% of the revenue from professional MMA bouts.',
         'And by acquiring competitors such as the World Fighting Alliance, Pride Fighting Championships, and Strikeforce, the UFC has left fighters with no choice but to sign its restrictive contracts.',
+        'Because of the insufficient financial support for fighters, many grapple with large amounts of debt in attempting to kickstart their careers. Expenses such as housing, nutrition, training, travel, equipment, and medical bills all mount on the already stressful lives of people in the profession.',
+        // the one grammar fix: "which further contribute" -> "contributes" (the announcing is what contributes)
+        'Instead of seeing this side of the fighting industry, the UFC’s control over the media allows them to push only their wealthy stars into the limelight to convince fans that the life of a UFC fighter is glamorous. Prior to fights, UFC CEO Dana White often announces that thousands of dollars will be added to the prize for winners which further contributes to the narrative, but fans fail to understand that even a thousand dollar bonus can’t make up for the months of training expenses.',
         'The UFC knows it has a monopoly on combat sports, so it refuses to pay fighters what they are owed.',
       ].join(' '),
     );
-    expect(ex('ufc').steps.map((s) => s.heading)).toEqual(['The fight', 'Corporate structure', 'Fighter pay', 'Fighter expenses', 'Market power', 'Contracts and promotional control', 'Oligarchy']);
+    expect(ex('ufc').steps.map((s) => s.heading)).toEqual(['The fight', 'Corporate structure', 'Fighter pay', 'Fighter expenses', 'Market power', 'Contracts and promotional control', 'Fighter debt', 'Selling the image', 'Oligarchy']);
   });
   it('the Sports Megaphone is short: three beats and the microphone', () => {
     expect(ex('media').steps.map((s) => s.heading)).toEqual(['Sports audience', 'Sports → politics', 'Whose voice gets amplified?', 'The microphone']);
