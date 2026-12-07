@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { OPENING, PROJECT } from '../content/exhibits';
-import { Text } from './present/Writing';
-import { written } from '../content/placeholders';
+import { PROJECT } from '../content/exhibits';
 
 /** The first thing anyone sees: the project's title and author, then one way in. Loading tracks real initialisation. */
 export function Loading({ p, label, ready, onEnter }: { p: number; label: string; ready: boolean; onEnter: () => void }) {
@@ -18,7 +16,6 @@ export function Loading({ p, label, ready, onEnter }: { p: number; label: string
           <span>{PROJECT.subtitle}</span>
         </h1>
         <p className="opening__by">By {PROJECT.author}</p>
-        {written(OPENING.introduction) && <Text value={OPENING.introduction} placeholder="" className="opening__dek" />}
         {ready ? (
           <button ref={btn} type="button" className="opening__enter" onClick={onEnter}>
             Enter Sports City <span aria-hidden="true">→</span>

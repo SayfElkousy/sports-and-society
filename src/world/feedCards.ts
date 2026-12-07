@@ -1,5 +1,5 @@
 /**
- * The feed over the mural on the Social Media Block. As the rating spreads (by car or in Professional
+ * The feed over the mural on the Social Media Block. As the rating spreads (by car or in Presentation
  * Mode), comments, counters and scores are pasted over the painted athlete until the wall is mostly feed.
  * The words are generic feed language; none is about the athlete on the wall.
  */

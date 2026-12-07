@@ -37,7 +37,7 @@ export function ExhibitRoom({ id, onClose }: { id: PlaceId; onClose: () => void 
           ex.steps.map((st) => (
             <section key={st.id}>
               <h2>{st.heading}</h2>
-              <Text value={st.text} placeholder={st.draft ?? ''} />
+              <Text value={st.text} />
             </section>
           ))}
         {ex && showSources(ex) && (

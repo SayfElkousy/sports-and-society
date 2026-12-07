@@ -14,7 +14,7 @@ import { ARTWORK_BY_ID } from '../content/artworks';
 import { Presentation, type PresentMode } from './present/Presentation';
 import { isExhibit, nameOf, stopById, STOPS, titleOf, type StopId } from '../content/stops';
 import { written } from '../content/placeholders';
-import { AboutPage, GuidePage, SelfAssessmentPage, SourcesPage, StatementPage } from '../pages/Docs';
+import { SourcesPage } from '../pages/Docs';
 
 function webglAvailable() {
   try {
@@ -36,7 +36,7 @@ function autoQuality(): Quality {
 /** an artwork plaque stays quiet until the author has written about the artwork */
 const quietSpot = (id: string) => id !== 'subway' && !written(ARTWORK_BY_ID[id]?.userExplanation);
 
-const DOC_TITLES = { sources: 'Sources', about: 'About the project', statement: 'Project statement', 'self-assessment': 'Self-assessment', guide: 'Museum guide' } as const;
+const DOC_TITLES = { sources: 'Sources' } as const;
 
 export default function GameApp() {
   const route = useRoute();
@@ -387,16 +387,6 @@ export default function GameApp() {
 }
 
 function Doc({ page }: { page: keyof typeof DOC_TITLES }) {
-  switch (page) {
-    case 'sources':
-      return <SourcesPage />;
-    case 'about':
-      return <AboutPage />;
-    case 'statement':
-      return <StatementPage />;
-    case 'self-assessment':
-      return <SelfAssessmentPage />;
-    default:
-      return <GuidePage />;
-  }
+  void page;
+  return <SourcesPage />;
 }

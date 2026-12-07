@@ -39,8 +39,8 @@ export function SpotPanel({ id, onTravel }: { id: string; onTravel?: (landmark: 
           <dd>{a.symbolism}</dd>
         </div>
       </dl>
-      <Text value={a.userExplanation} placeholder="[USER WILL ADD EXPLANATION HERE]" />
-      <Text value={a.source} placeholder="[USER WILL ADD SOURCES]" />
+      <Text value={a.userExplanation} />
+      <Text value={a.source} />
     </article>
   );
 }

@@ -5,7 +5,7 @@ import { EXHIBITS } from './content/exhibits';
 const LIVE = EXHIBITS.filter((e) => e.enabled);
 
 /** Documents open as paper overlays over the city. */
-export type DocPage = 'sources' | 'about' | 'statement' | 'self-assessment' | 'guide';
+export type DocPage = 'sources';
 
 export type Route =
   | { name: 'city' }
@@ -13,7 +13,7 @@ export type Route =
   | { name: 'doc'; page: DocPage }
   | { name: 'exhibit'; id: PlaceId };
 
-const DOCS: DocPage[] = ['sources', 'about', 'statement', 'self-assessment', 'guide'];
+const DOCS: DocPage[] = ['sources'];
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').replace(/\/$/, '');
@@ -33,7 +33,6 @@ export function parseHash(hash: string): Route {
   if (!tail && (DOCS as string[]).includes(head)) return { name: 'doc', page: head as DocPage };
   // links from earlier versions of the project
   if (head === 'research') return { name: 'doc', page: 'sources' };
-  if (head === 'argument') return { name: 'doc', page: 'guide' };
   if (head === 'map' || head === 'exhibits' || head === 'exhibition') return { name: 'map' };
   return { name: 'city' };
 }

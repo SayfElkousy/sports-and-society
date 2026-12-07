@@ -13,10 +13,10 @@ import type { Shot } from '../../world/tourCam';
 import { PROJECT } from '../../content/exhibits';
 import { CITY_FINAL, CITY_WIDE, DESIGN, type StepDesign } from '../../content/presentation';
 import { exhibitAt, showSources, stopById, STOPS, type StopId } from '../../content/stops';
-import { DRAFTS, paragraphs, written } from '../../content/placeholders';
+import { paragraphs, written } from '../../content/placeholders';
 import { useStore } from '../../state/store';
 import { Pins, type Pin } from './Pins';
-import { Question, Sources } from './Writing';
+import { Cites, Question, Sources } from './Writing';
 import { resetCity, runAction } from './actions';
 
 export type PresentMode = { kind: 'tour' } | { kind: 'exhibit'; place: StopId };
@@ -24,7 +24,7 @@ export type PresentMode = { kind: 'tour' } | { kind: 'exhibit'; place: StopId };
 type Slide =
   | { kind: 'intro'; shot: Shot }
   | { kind: 'title'; place: StopId; shot: Shot }
-  | { kind: 'step'; place: StopId; id: string; n: number; of: number; heading: string; text: string; draft?: string; design: StepDesign }
+  | { kind: 'step'; place: StopId; id: string; n: number; of: number; heading: string; text: string; cites?: number[]; chain?: string[]; design: StepDesign }
   | { kind: 'sources'; place: StopId; n: number; of: number; shot: Shot }
   | { kind: 'final'; shot: Shot };
 
@@ -39,11 +39,12 @@ export function exhibitSlides(place: StopId): Slide[] {
   // heading, camera and city action (the wording is never changed)
   const parts = e.steps.flatMap((s) => {
     const ps = paragraphs(s.text);
-    return (ps.length ? ps : ['']).map((text) => ({ s, text }));
+    // the step's sources are named under its last paragraph
+    return (ps.length ? ps : ['']).map((text, k, all) => ({ s, text, cites: k === all.length - 1 ? s.cites : undefined }));
   });
   const of = parts.length + (src ? 1 : 0);
   const out: Slide[] = [{ kind: 'title', place, shot: d?.title ?? arrive }];
-  parts.forEach(({ s, text }, i) => out.push({ kind: 'step', place, id: s.id, n: i + 1, of, heading: s.heading, text, draft: s.draft, design: d?.steps[s.id] ?? { shot: arrive, panel: 'right' } }));
+  parts.forEach(({ s, text, cites }, i) => out.push({ kind: 'step', place, id: s.id, n: i + 1, of, heading: s.heading, text, cites, chain: s.chain, design: d?.steps[s.id] ?? { shot: arrive, panel: 'right' } }));
   if (src) out.push({ kind: 'sources', place, n: of, of, shot: d?.sources ?? arrive });
   return out;
 }
@@ -242,15 +243,23 @@ export function Presentation({ world, mode, blocked, onExit }: { world: World; m
                 {slide.kind === 'step' ? slide.heading : 'Sources'}
               </h2>
               {slide.kind === 'step' ? (
-                written(slide.text) ? (
-                  <div className="pres-text">
-                    {paragraphs(slide.text).map((p, n) => (
-                      <p key={n}>{p}</p>
-                    ))}
-                  </div>
-                ) : DRAFTS && slide.draft ? (
-                  <p className="ph">{slide.draft}</p>
-                ) : null
+                <>
+                  {written(slide.text) && (
+                    <div className="pres-text">
+                      {paragraphs(slide.text).map((p, n) => (
+                        <p key={n}>{p}</p>
+                      ))}
+                    </div>
+                  )}
+                  {slide.chain && (
+                    <ol className="pres-chain" aria-label={slide.chain.join(', then ')}>
+                      {slide.chain.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ol>
+                  )}
+                  <Cites id={slide.place} cites={slide.cites} />
+                </>
               ) : (
                 <Sources id={slide.place} />
               )}

@@ -10,7 +10,6 @@
 import { PLACE_IDS, type PlaceId, type VisitState } from '../state/model';
 import { EXHIBITS, type Exhibit } from './exhibits';
 import { LANDMARKS } from './landmarks';
-import { DRAFTS, written } from './placeholders';
 import type { LineId } from './syllabus';
 import type { Shot } from '../world/tourCam';
 
@@ -137,4 +136,4 @@ export function nearestStop(x: number, z: number, among: TourStop[] = PLACES): S
 /** the nearest exhibit */
 export const nearestExhibit = (x: number, z: number) => nearestStop(x, z, STOPS);
 
-export const showSources = (e: Exhibit) => e.sources.length > 0 || (DRAFTS && written(e.sourcesDraft));
+export const showSources = (e: Exhibit) => e.sources.length > 0;

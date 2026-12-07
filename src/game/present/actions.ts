@@ -67,6 +67,14 @@ export function runAction(world: World, a: CityAction | undefined, reduce: boole
       for (let n = 1; n <= 6; n++) later(400 + n * 550, () => world.spreadTo(n));
       return () => (stop(), world.spreadTo(was));
     }
+    case 'screens-full': {
+      const was = world.socialAt;
+      world.spreadTo(6);
+      return () => world.spreadTo(was);
+    }
+    case 'cards-shown':
+      world.ufc.flip(-1, true);
+      return () => world.ufc.flip(-1, false);
     case 'green-all':
       world.power.green.sinkAll();
       return () => world.power.green.reset();

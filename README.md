@@ -8,15 +8,18 @@ An explorable 3D sports city made for *Sports and Society* (Duke, Fall 2026). Vi
 Canada-liveried car through a dense, New York–style neighbourhood of courts, murals, stadiums, a gym and a private
 golf club. Five buildings hold exhibits; the rest of the city is there to drive through and look at.
 
-## How to use
+## Explore Mode
 
-- **Explore** (the default). Press **Enter Sports City**, then drive. When the car reaches an exhibit (each has a
-  numbered *EXHIBIT 0X* sign by its entrance), a prompt appears: press **E**, click **Enter exhibit**, or click the
-  building. The exhibit plays step by step; at the end, **Return to city** puts you back in the car.
-- **Presentation Mode** (the button at the top right, or **P**). Shows all five exhibits in order, then a final
-  screen, with no driving. **Back**, **Next** and **Exit** are the only controls.
+The default. Press **Enter Sports City**, then drive. When the car reaches an exhibit (each has a numbered
+*EXHIBIT 0X* sign by its entrance), a prompt appears: press **E**, click **Enter exhibit**, or click the building. The
+exhibit plays step by step, with its sources named under the text they support; at the end, **Return to city** puts
+you back in the car.
 
-Both modes show an exhibit the same way.
+## Presentation Mode
+
+The button at the top right, or **P**. Shows all five exhibits in order, then a final screen, with no driving.
+**Back**, **Next** and **Exit** are the only controls. It uses the same exhibit presentation as Explore Mode; the only
+difference is that each exhibit ends with **Next exhibit** instead of **Return to city**.
 
 ## Controls
 
@@ -81,7 +84,7 @@ npm run dev
 
 Then open http://localhost:5180.
 
-## Building
+## Production build
 
 ```bash
 npm run build
@@ -97,9 +100,10 @@ npm test          # unit tests: city plan, physics, routing, content, presentati
 
 ## Deployment
 
-The repository is set up for **GitHub Pages via GitHub Actions** (`.github/workflows/deploy-pages.yml`). Every push to
-`main` installs, tests, builds and publishes `dist/`. One-time setup: on GitHub, **Settings → Pages → Build and
-deployment → Source: GitHub Actions**. The site is then at `https://<username>.github.io/<repository>/`.
+The project is set up for **GitHub Pages via GitHub Actions** (`.github/workflows/deploy-pages.yml`): every push to
+`main` installs, tests, builds and publishes `dist/`. The workflow runs when this folder is the root of a GitHub
+repository. One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is
+then at `https://<username>.github.io/<repository>/`.
 
 Asset paths are relative (`base: './'` in `vite.config.ts`) and every view is a hash route (`#/`, `#/exhibit/ufc`), so
 the site works under any repository path and a refresh never returns a 404.
