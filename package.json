@@ -1,0 +1,32 @@
+{
+  "name": "sports-and-society-oligarchy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sports and Society: The Oligarchy in Sports, by Sayf Elkousy. An explorable 3D sports city (React, Three.js, Vite).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/inline.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "writing": "node scripts/writing.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

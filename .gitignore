@@ -1,0 +1,11 @@
+# dependencies and builds (GitHub Actions rebuilds dist/ on every push)
+node_modules/
+dist/
+# local tooling and private notes, never published
+.claude/
+archive/
+QA-REPORT.md
+# OS junk
+.DS_Store
+Thumbs.db
+*.log

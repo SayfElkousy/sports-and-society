@@ -1,0 +1,58 @@
+/* Paper documents: research, about, statement, self-assessment, guide. */
+/* documents (statement, research, about) */
+.doc { max-width: 48rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(16px, 3vw, 40px) 4rem; }
+.doc--wide { max-width: 64rem; }
+.doc__head h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.95; }
+.doc__sub { font-family: var(--serif); font-size: 1.12rem; color: var(--ink-2); }
+.doc__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2.5rem; }
+.doc__status { font-family: var(--mono); font-size: 0.85rem; color: var(--forest); }
+.doc section { margin: 0 0 3rem; }
+.doc h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.9rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.doc h3 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; }
+.doc p, .doc li { font-family: var(--serif); font-size: 1.05rem; }
+.doc .small, .doc .bibliography .small { font-family: var(--sans); }
+.doc p.eyebrow { font-family: var(--mono); font-size: 0.78rem; }
+.doc__section { margin-bottom: 1.6rem; }
+.doc__section textarea { font-family: var(--serif); font-size: 1.05rem; }
+.doc__count { margin-top: 0.3rem; }
+.author-field { border-left: 4px solid #e0b100; padding-left: 1rem; }
+.bibliography { list-style: none; padding: 0; margin: 0; }
+.bibliography > li { padding: 1rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.bib { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 0.4rem; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.45rem; border: 1px solid var(--rule); border-radius: 2px; color: var(--gray-ink); }
+.pill--new { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.kind-key { display: grid; gap: 0.75rem; margin: 0; }
+.kind-key div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+.kind-key dd { margin: 0; font-family: var(--serif); }
+.ledger { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.ledger ul { list-style: none; padding: 0; margin: 0; }
+.ledger li { margin: 0.5rem 0; }
+.ledger h3 a { text-decoration: none; }
+.needs li { margin-bottom: 0.4rem; }
+.credits div { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.credits dt { font-weight: 700; }
+.credits dd { margin: 0.2rem 0 0; font-family: var(--serif); }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+.method-list { padding-left: 1.2rem; }
+.method-list li { margin-bottom: 0.7rem; }
+.confirm { margin: 1rem 0; padding: 1rem 1.2rem; background: var(--paper); border: 1.5px solid var(--ink); }
+
+
+.pull { margin: 2rem 0; padding: 1.2rem 0 1.2rem 1.4rem; border-left: 4px solid var(--forest); }
+.pull p { margin: 0; font-family: var(--display) !important; font-weight: 600; text-transform: uppercase; font-size: clamp(1.4rem, 2.4vw, 2rem) !important; line-height: 1.05; color: var(--ink); }
+.caveat { font-family: var(--sans) !important; font-size: 0.95rem !important; padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--rule); }
+.guide__stages { list-style: none; padding: 0; }
+.guide__stages li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.guide__n { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 0.8rem; color: var(--white); background: var(--forest); padding: 0.1rem 0.45rem; margin-right: 0.5rem; }
+.guide__ex { margin-left: 0.4rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--forest); }
+.guide__figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.guide__fig { margin: 0; padding: 1rem; background: var(--paper); border: 1px solid var(--rule); font-size: 0.92rem; }
+.guide__big { margin: 0.5rem 0 !important; font-family: var(--display) !important; font-weight: 800; font-size: 2.8rem !important; line-height: 0.9; color: var(--forest); }
+.guide__concepts div { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.guide__concepts dt { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.2rem; }
+.guide__concepts dd { margin: 0.2rem 0 0; font-family: var(--serif); }
+@media (max-width: 720px) {
+  .guide__figs { grid-template-columns: 1fr; }
+  .kind-key div { grid-template-columns: 1fr; gap: 0.3rem; }
+  .about-grid { grid-template-columns: 1fr; }
+}

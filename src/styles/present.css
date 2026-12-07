@@ -1,0 +1,180 @@
+/* ================= The opening, the HUD and the exhibit presentation =================
+   Sports documentary graphics in a museum: ink panels, a thin gold rule, condensed capitals, a serif for the
+   author's writing. One panel at a time; the city stays visible behind it. */
+:root {
+  --pr-ink: #111316;
+  --pr-ink-2: #1c1f24;
+  --pr-cream: #f6efe0;
+  --pr-gold: #e0a92e;
+  --pr-gold-l: #f4dc94;
+  --pr-red: #c8423a;
+}
+
+/* ---- shared text pieces ---- */
+.prose p { line-height: 1.55; margin: 0 0 0.7em; }
+.prose p:last-child { margin-bottom: 0; }
+.ph { margin: 0; padding: 10px 12px; border: 1.5px dashed #b5772a; background: repeating-linear-gradient(-45deg, rgba(224, 169, 46, 0.16) 0 8px, rgba(224, 169, 46, 0.06) 8px 16px); color: #6a4312; font-family: var(--mono); font-weight: 600; font-size: 0.8rem; line-height: 1.35; overflow-wrap: anywhere; }
+.spot__meta { margin: 0 0 1rem; }
+.spot__meta div { display: grid; grid-template-columns: 7rem 1fr; padding: 6px 0; border-bottom: 1px solid rgba(42, 38, 34, 0.2); }
+.spot__meta dd { margin: 0; }
+.spot .ph + .ph, .spot .prose + .ph { margin-top: 10px; }
+.src-list { margin: 0; padding-left: 1.3rem; display: grid; gap: 12px; }
+.src-list li { line-height: 1.45; }
+.src-line { margin: 0 0 2px; font-family: var(--serif); }
+.src-url { display: inline-block; padding: 2px 0; word-break: break-all; font-family: var(--mono); font-size: 0.84rem; color: #1f4f3e; }
+.src-note { margin: 4px 0 0; font-size: 0.9rem; color: #5a5048; }
+
+/* ---- the opening: the project's name and its author, then one way in ---- */
+.opening { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px 16px; color: var(--pr-cream); background: radial-gradient(120% 90% at 50% 110%, #2a2218 0%, #121417 55%, #0b0c0e 100%); overflow: auto; }
+.opening::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(224, 169, 46, 0.05) 0 1px, transparent 1px 120px), linear-gradient(180deg, transparent 62%, rgba(224, 169, 46, 0.12) 62.2%, transparent 62.6%); pointer-events: none; }
+.opening__in { position: relative; width: min(980px, 100%); text-align: center; }
+.opening__h { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.01em; }
+.opening__h span { display: block; }
+.opening__h span:first-child { font-size: clamp(1.6rem, 5.2vw, 3.4rem); color: var(--pr-gold); letter-spacing: 0.06em; }
+.opening__h span:last-child { font-size: clamp(2.4rem, 8.6vw, 6rem); overflow-wrap: anywhere; }
+.opening__by { margin: 1.1rem 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--pr-cream); }
+.opening__by::before, .opening__by::after { content: ''; display: inline-block; vertical-align: middle; width: 2.2em; height: 1px; margin: 0 0.7em; background: var(--pr-gold); }
+.opening__dek { display: block; max-width: 36em; margin: 1rem auto 0; font-family: var(--serif); color: #d9cfbd; }
+.opening .ph { color: #ffd98a; border-color: #ffd060; background: none; display: table; margin: 1rem auto 0; }
+.opening__enter { margin-top: 2.4rem; min-height: 56px; padding: 0 2.2rem; border: 0; background: var(--pr-gold); color: var(--pr-ink); font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.opening__enter:hover { background: var(--pr-gold-l); }
+.opening__enter:focus-visible { outline: 3px solid var(--pr-cream); outline-offset: 4px; }
+.opening__load { width: min(420px, 100%); margin: 2.6rem auto 0; }
+.opening__bar { height: 3px; background: rgba(246, 239, 224, 0.16); overflow: hidden; }
+.opening__bar span { display: block; height: 100%; background: var(--pr-gold); transition: width 0.3s ease; }
+.opening__status { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.78rem; color: #a9a294; }
+
+/* ---- Explore Mode's HUD: Presentation Mode and a menu, nothing else ---- */
+.hud { justify-content: flex-end; }
+.hud__btns { align-items: stretch; }
+.hud__present { display: grid; text-align: left; gap: 1px; padding: 8px 16px 8px 14px; border: 0; border-left: 4px solid var(--pr-gold); background: rgba(17, 19, 22, 0.86); color: var(--pr-cream); cursor: pointer; }
+.hud__present strong { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.04em; line-height: 1.1; }
+.hud__present span { font-size: 0.72rem; color: #cfc6b5; }
+.hud__present:hover { background: var(--pr-ink); }
+.hud__present:hover strong { color: var(--pr-gold); }
+.hud__menu { width: 46px; display: grid; place-items: center; border: 0; background: rgba(17, 19, 22, 0.86); color: var(--pr-cream); cursor: pointer; }
+.hud__menu svg { width: 18px; height: 18px; }
+.hud__menu:hover { color: var(--pr-gold); }
+.hud__present:focus-visible, .hud__menu:focus-visible { outline: 3px solid var(--pr-gold); outline-offset: 2px; }
+@media (max-width: 640px) { .hud__present span { display: none; } }
+
+/* ---- the exhibit prompt: venue, title, one button ---- */
+.prompt__venue { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); }
+
+/* ---- the first moments of control ---- */
+.first { position: absolute; left: 50%; bottom: 96px; z-index: 8; transform: translateX(-50%); display: grid; gap: 6px; width: min(560px, calc(100% - 32px)); padding: 14px 18px; background: rgba(17, 19, 22, 0.88); border-top: 3px solid var(--pr-gold); color: var(--pr-cream); opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s; }
+.first.is-on { opacity: 1; visibility: visible; }
+/* clicks go through the prompt to the city (click-to-drive), except on its one button */
+.first { pointer-events: none; }
+.first__btn { pointer-events: auto; }
+.first p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; font-size: 0.92rem; }
+.first b { min-width: 4.6rem; font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--pr-gold); letter-spacing: 0.06em; }
+.first kbd { display: inline-block; min-width: 1.6em; margin-right: 2px; padding: 1px 5px; border-radius: 3px; background: var(--pr-cream); color: var(--pr-ink); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-align: center; box-shadow: none; }
+.first__btn { padding: 2px 10px; border: 1px solid var(--pr-gold); background: none; color: var(--pr-cream); font-weight: 700; cursor: pointer; }
+.first__btn:hover { background: var(--pr-gold); color: var(--pr-ink); }
+.hint { display: none; }
+@media (max-width: 640px) {
+  /* above the joystick and the pedals, below the two buttons */
+  .first { top: 62px; bottom: auto; z-index: 11; align-content: start; padding: 10px 14px; }
+  .first p { font-size: 0.84rem; gap: 0.4rem; }
+  .first b { min-width: 3.8rem; }
+}
+
+/* ================= the presentation ================= */
+.pres { position: absolute; inset: 0; z-index: 15; pointer-events: none; color: var(--pr-cream); font-family: var(--sans); }
+.pres > * { pointer-events: auto; }
+.pres-fade { position: absolute; inset: 0; background: var(--pr-ink); opacity: 0; transition: opacity 0.2s linear; pointer-events: none !important; }
+.pres-fade.is-on { opacity: 1; }
+.pres.is-leaving .pres-top { opacity: 0; transition: opacity 0.3s; }
+
+.pres-top { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 16px; background: linear-gradient(180deg, rgba(10, 11, 13, 0.82), rgba(10, 11, 13, 0)); pointer-events: none !important; }
+.pres-top > * { pointer-events: auto; }
+.pres-where { margin: 0; padding-left: 10px; border-left: 3px solid var(--pr-gold); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.pres-exit { min-height: 36px; padding: 0 16px; border: 1px solid rgba(246, 239, 224, 0.5); background: rgba(17, 19, 22, 0.7); color: var(--pr-cream); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.pres-exit:hover { background: var(--pr-cream); color: var(--pr-ink); }
+
+/* one card at a time */
+.pres-card { position: absolute; background: rgba(17, 19, 22, 0.9); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); animation: pres-in 0.45s ease-out both; }
+@keyframes pres-in { from { opacity: 0; transform: translateY(10px); } }
+.pres-card--center { left: 50%; top: 50%; width: min(760px, calc(100% - 32px)); transform: translate(-50%, -56%); padding: 34px 40px 36px; text-align: center; border-top: 6px solid var(--pr-gold); animation-name: pres-in-c; }
+@keyframes pres-in-c { from { opacity: 0; transform: translate(-50%, -52%); } }
+.pres-proj { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: 0.95; }
+.pres-proj span { display: block; }
+.pres-proj span:first-child { font-size: clamp(1.2rem, 3.4vw, 2rem); color: var(--pr-gold); letter-spacing: 0.06em; }
+.pres-proj span:last-child { font-size: clamp(2.2rem, 7vw, 4.4rem); }
+.pres-by { margin: 0.8rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
+.pres-meta { margin: 1.4rem 0 0; font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pr-gold); }
+.pres-lead { margin: 0.3rem auto 0; max-width: 32em; font-family: var(--serif); font-size: 1.12rem; line-height: 1.45; color: #e6dccb; }
+.pres-final-q { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(246, 239, 224, 0.2); font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 4.4vw, 2.6rem); line-height: 1; color: var(--pr-gold); }
+
+.pres-card--title { left: 24px; bottom: 96px; width: min(720px, calc(100% - 48px)); padding: 18px 26px 22px; border-left: 6px solid var(--pr-gold); }
+.pres-kicker { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pr-gold); }
+.pres-title { margin: 0.15rem 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 0.95; }
+.pres-venue { margin: 0.45rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #e6dccb; }
+.pres-q { margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid rgba(246, 239, 224, 0.2); font-family: var(--serif); font-size: 1.1rem; line-height: 1.4; }
+
+.pres-card--panel { top: 68px; bottom: 92px; width: min(460px, 40vw); padding: 22px 26px 24px; overflow: auto; border-top: 4px solid var(--pr-gold); align-self: start; height: max-content; max-height: calc(100% - 160px); }
+.pres-card--panel.is-right { right: 20px; }
+.pres-card--panel.is-left { left: 20px; }
+.pres-count { margin: 0; font-family: var(--mono); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; color: var(--pr-gold); }
+.pres-h { margin: 0.3rem 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; }
+.pres-text { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid rgba(246, 239, 224, 0.18); font-family: var(--serif); font-size: 1.07rem; line-height: 1.6; color: #f1e9da; }
+.pres-text p { margin: 0 0 0.8em; }
+.pres-text p:last-child { margin: 0; }
+.pres-card .ph { margin-top: 0.9rem; color: #ffd98a; border-color: #ffd060; background: none; }
+.pres-card .src-list { margin-top: 0.9rem; gap: 9px; font-size: 0.9rem; }
+.pres-card .src-url { color: var(--pr-gold-l); }
+.pres-card .src-line, .pres-card .src-note { color: #e6dccb; }
+.pres-link { margin-top: 1.1rem; padding: 0; border: 0; background: none; color: #cfc6b5; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pres-link:hover { color: var(--pr-gold); }
+
+/* the only controls: Back and Next */
+.pres-bar { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; }
+.pres-btn { min-height: 52px; padding: 0 22px; border: 0; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.pres-btn--back { background: rgba(17, 19, 22, 0.88); color: var(--pr-cream); border: 1px solid rgba(246, 239, 224, 0.35); }
+.pres-btn--back:disabled { opacity: 0.35; cursor: default; }
+.pres-btn--next { min-width: 220px; background: var(--pr-gold); color: var(--pr-ink); }
+.pres-btn--next:hover { background: var(--pr-gold-l); }
+.pres-btn:focus-visible, .pres-exit:focus-visible, .pres-link:focus-visible { outline: 3px solid var(--pr-cream); outline-offset: 3px; }
+
+/* labels on the city */
+.pres-pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none !important; }
+.pres-pin { position: absolute; left: 0; top: 0; }
+.pres-pin i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border: 3px solid var(--pr-gold); background: var(--pr-ink); rotate: 45deg; }
+.pres-pin::before { content: ''; position: absolute; left: 0; top: -34px; width: 2px; height: 30px; background: var(--pr-gold); }
+.pres-pin span { position: absolute; left: -2px; bottom: 33px; padding: 5px 10px 4px; background: var(--pr-ink); border-left: 4px solid var(--pr-gold); font-weight: 600; font-size: 0.86rem; white-space: nowrap; }
+
+/* phones: the panel becomes a sheet above two big buttons */
+@media (max-width: 820px) {
+  .pres-card--panel, .pres-card--panel.is-left, .pres-card--panel.is-right { left: 12px; right: 12px; top: auto; bottom: 84px; width: auto; max-height: 44vh; padding: 16px 18px 18px; }
+  .pres-card--title { left: 12px; right: 12px; bottom: 84px; width: auto; padding: 14px 18px 16px; }
+  .pres-card--center { padding: 24px 20px 26px; }
+  .pres-bar { left: 12px; right: 12px; bottom: 12px; transform: none; }
+  .pres-btn { flex: 1; min-height: 58px; padding: 0 10px; font-size: 1.05rem; }
+  .pres-btn--next { flex: 2; min-width: 0; }
+  .pres-text { font-size: 1rem; }
+  .pres-pin span { font-size: 0.74rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pres-card, .pres-card--center { animation: none; } }
+
+/* ---- the first-time prompt: what this is, then how to move ---- */
+.first__h { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--pr-cream); line-height: 1; }
+.first__lead { display: block !important; margin-bottom: 4px !important; font-family: var(--serif); font-size: 0.98rem !important; color: #e6dccb; }
+.first__more { font-size: 0.8rem !important; color: #cfc6b5; }
+.first__q { min-width: 0 !important; color: var(--pr-gold); }
+.hud__help { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+
+/* ---- the Controls panel (and the same list in the menu) ---- */
+.ctl-card { max-width: 760px; }
+.ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; }
+.ctl h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1rem; color: var(--forest); }
+.ctl dl { margin: 0; display: grid; gap: 4px; }
+.ctl dl > div { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr; gap: 10px; align-items: baseline; font-size: 0.92rem; }
+.ctl dt { font-weight: 600; }
+.ctl dd { margin: 0; color: var(--ink-2); }
+.ctl kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--ink-2); border-bottom-width: 2px; border-radius: 4px; background: var(--paper); font-family: var(--mono); font-size: 0.8rem; text-align: center; }
+
+/* phones: the exhibit prompt sits above the thumb controls, never on them */
+@media (max-width: 640px) {
+  .prompt { top: 66px; bottom: auto; left: 12px; right: 12px; transform: none; }
+}
