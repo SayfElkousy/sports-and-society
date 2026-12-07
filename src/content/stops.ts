@@ -1,6 +1,6 @@
 /**
  * DESIGN DATA for every place in the city: where the camera goes, what can be operated, where the car is put, the map.
- * No academic text lives here. The four exhibits' writing comes from exhibits.ts; landmarks (landmarks.ts) have none.
+ * No academic text lives here. The five exhibits' writing comes from exhibits.ts; landmarks (landmarks.ts) have none.
  *
  * Place ids are internal names from earlier versions of the project:
  *   spectacle = Chilo's · global-game = soccer stadium · build-body = Kroc Gym · who-protects = Title IX Court ·
